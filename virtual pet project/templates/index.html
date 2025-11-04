@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Virtual Pet Simulator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>🐾 Virtual Pet Simulator 🐾</h1>
+
+        <p class="message">{{ message }}</p>
+
+        <form method="POST">
+            <div class="form-group">
+                <label for="pet">Choose Pet:</label>
+                <select name="pet" id="pet" required>
+                    {% for key, pet in pets.items() %}
+                        <option value="{{ key }}">{{ pet.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="action">Choose Action:</label>
+                <select name="action" id="action" required>
+                    <option value="feed">Feed 🥗</option>
+                    <option value="play">Play ⚽</option>
+                    <option value="sleep">Sleep 🛌</option>
+                    <option value="special">Special 🌟</option>
+                </select>
+            </div>
+
+            <button type="submit">Do Action</button>
+        </form>
+
+        <div class="status">
+            <h3>Pet Status:</h3>
+            <ul>
+                {% for key, pet in pets.items() %}
+                    <li><strong>{{ pet.name }}</strong> - Health: {{ pet.health }}, Hunger: {{ pet.hunger }}, Energy: {{ pet.energy }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</body>
+</html>
